@@ -11,17 +11,17 @@
 </p>
 
 <p align="center">
-  ![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
-  ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white)
-  ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)
-  ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-  ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white)
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/OpenCV-5C3EE8?style=for-the-badge&logo=opencv&logoColor=white" alt="OpenCV" />
 </p>
 
 <p align="center">
-  ![Team](https://img.shields.io/badge/Team-LH%20Team-purple?style=flat-square)
-  ![Developers](https://img.shields.io/badge/Developers-2-blue?style=flat-square)
-  ![Platform](https://img.shields.io/badge/Platform-Web%20Application-success?style=flat-square)
+  <img src="https://img.shields.io/badge/Team-LH%20Team-purple?style=flat-square" alt="Team LH Team" />
+  <img src="https://img.shields.io/badge/Developers-2-blue?style=flat-square" alt="Two Developers" />
+  <img src="https://img.shields.io/badge/Platform-Web%20Application-success?style=flat-square" alt="Web Application" />
 </p>
 
 ---
@@ -34,7 +34,7 @@
 - [System Architecture](#-system-architecture)
 - [Technology Stack](#-technology-stack)
 - [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
+- [Getting Started](#️-getting-started)
 - [Environment Configuration](#-environment-configuration)
 - [Security](#-security)
 - [Development Team](#-development-team)
