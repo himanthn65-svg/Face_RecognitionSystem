@@ -1,0 +1,56 @@
+# secrets
+.env
+backend/.env
+*.env
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# private user data and generated files
+backend/uploads/
+backend/static/reports/
+backend/static/payslips/
+
+# editor / OS
+.vscode/
+.DS_Store
+Thumbs.db
+# Environment examples (allow safe templates)
+!.env.example
+!*.env.example
+
+# Python virtual environments
+env/
+
+# Python cache and compiled files
+*.pyo
+*.pyd
+
+# Node dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# Test and tool caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# IDE
+.idea/
+# Private one-time database scripts
+backend/check_hod_email.py
+backend/update_hod_email.py
+
+# Model weights pending redistribution licence verification
+backend/models_ml/res10_300x300_ssd_iter_140000.caffemodel

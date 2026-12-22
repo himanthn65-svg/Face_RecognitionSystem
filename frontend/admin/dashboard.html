@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0E17">
+  <title>Admin Dashboard | Face Recognition System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/theme-light.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="icon" type="image/x-icon" href="../favicon/favicon_image.png">
+</head>
+
+<body>
+  <div class="scanner-bg" aria-hidden="true"></div>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="dashboard-shell">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="corner corner-tl"></span>
+          <span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span>
+          <span class="corner corner-br"></span>
+          <span class="brand-dot"></span>
+        </span>
+        <span class="brand-name">FRS Admin</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="sidebar-link active" data-section="overview">Overview</button>
+        <button class="sidebar-link" data-section="profile">Profile</button>
+        <button class="sidebar-link" data-section="hods">HODs</button>
+        <button class="sidebar-link" data-section="staff">Staff</button>
+        <button class="sidebar-link" data-section="students">Students</button>
+        <button class="sidebar-link" data-section="holidays">Holidays</button>
+        <button class="sidebar-link" data-section="salary">Salary</button>
+        <button class="sidebar-link" data-section="audit">Audit Logs</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-link" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main-content">
+
+      <div class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <h1 class="topbar-title" id="topbar-title">Overview</h1>
+        <span></span>
+      </div>
+
+      <!-- ========== OVERVIEW ========== -->
+      <section class="dashboard-section active" id="section-overview">
+        <div class="stat-grid">
+          <div class="stat-card">
+            <p class="stat-label">Total HODs</p>
+            <p class="stat-value accent" id="stat-hods">0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Total Staff</p>
+            <p class="stat-value accent" id="stat-staff">0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Total Students</p>
+            <p class="stat-value accent" id="stat-students">0</p>
+          </div>
+          <div class="stat-card">
+            <p class="stat-label">Present Today</p>
+            <p class="stat-value accent" id="stat-today">0</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <button class="btn-secondary" id="export-pdf-btn">Export Overview PDF</button>
+        </div>
+                <div class="panel">
+          <h2 class="panel-title">Attendance (last 14 days)</h2>
+          <div style="position:relative;height:260px;"><canvas id="chart-trend"></canvas></div>
+        </div>
+
+        <div class="chart-row" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:var(--space-4,16px);">
+          <div class="panel">
+            <h2 class="panel-title">Salary by Department (this month)</h2>
+            <div style="position:relative;height:260px;"><canvas id="chart-salary"></canvas></div>
+          </div>
+          <div class="panel">
+            <h2 class="panel-title">Today</h2>
+            <div style="padding:12px 4px 0;">
+              <p id="today-pct" style="font-family:'Space Grotesk',sans-serif;font-size:3.5rem;font-weight:600;line-height:1;margin:0;color:var(--text,#F5F7FA);">0%</p>
+              <p id="today-sub" style="color:var(--text-muted,#8A93A3);margin:10px 0 24px;font-size:0.9rem;">0 of 0 present</p>
+
+              <div id="today-track" role="img" aria-label="Attendance today"
+                   style="height:8px;border-radius:4px;background:rgba(255,255,255,0.09);overflow:hidden;">
+                <div id="today-fill" style="height:100%;width:0%;border-radius:4px;background:#2BB673;transition:width .6s ease;"></div>
+              </div>
+
+              <div style="display:flex;gap:24px;margin-top:16px;font-size:0.85rem;color:var(--text-muted,#8A93A3);">
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <span style="width:10px;height:10px;border-radius:50%;background:#2BB673;display:inline-block;"></span>
+                  Present <strong id="today-present" style="color:var(--text,#F5F7FA);">0</strong>
+                </span>
+                <span style="display:inline-flex;align-items:center;gap:8px;">
+                  <span style="width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,0.25);display:inline-block;"></span>
+                  Not yet present <strong id="today-absent" style="color:var(--text,#F5F7FA);">0</strong>
+                </span>
+              </div>
+            </div>
+            <p class="attendance-status" id="chart-today-note"></p>
+          </div>
+        </div>
+                <div class="panel">
+          <h2 class="panel-title">Low Attendance (below 75% this month)</h2>
+          <table class="data-table">
+            <thead>
+              <tr><th>Username</th><th>Role</th><th>Department</th><th>Attendance</th><th>Missed Days</th></tr>
+            </thead>
+            <tbody id="low-attendance-tbody"></tbody>
+          </table>
+        </div>
+        <div class="panel">
+          <h2 class="panel-title">HODs</h2>
+          <table class="data-table">
+            <thead>
+              <tr><th>Username</th><th>Email</th><th>Department</th></tr>
+            </thead>
+            <tbody id="overview-hods-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">Staff</h2>
+          <table class="data-table">
+            <thead>
+              <tr><th>Username</th><th>Email</th><th>Department</th><th>Designation</th></tr>
+            </thead>
+            <tbody id="overview-staff-tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">Students</h2>
+          <table class="data-table">
+            <thead>
+              <tr><th>Username</th><th>Email</th><th>Department</th></tr>
+            </thead>
+            <tbody id="overview-students-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========== PROFILE ========== -->
+      <section class="dashboard-section" id="section-profile">
+        <div class="panel" style="text-align:center;">
+          <h2 class="panel-title">My Profile</h2>
+
+          <div style="width:160px;height:160px;margin:0 auto var(--space-4);border-radius:50%;overflow:hidden;border:3px solid var(--accent);box-shadow:0 0 28px rgba(255,177,0,0.3);background:var(--ink);display:flex;align-items:center;justify-content:center;">
+            <img id="profile-photo" alt="Profile photo" style="display:none;width:100%;height:100%;object-fit:cover;">
+            <span id="profile-initial" style="font-family:var(--font-display);font-size:3.5rem;font-weight:700;color:var(--accent);">A</span>
+          </div>
+
+          <div class="camera-actions">
+            <button class="btn-secondary" id="change-photo-btn" type="button">Add Photo</button>
+            <button class="btn-secondary" id="remove-photo-btn" type="button">Remove Photo</button>
+          </div>
+          <input type="file" id="photo-input" accept="image/*" style="display:none;">
+
+          <div class="stat-grid" style="max-width:360px;margin:0 auto var(--space-5);grid-template-columns:1fr;">
+            <div class="stat-card">
+              <p class="stat-label">Role</p>
+              <p class="stat-value accent">Administrator</p>
+            </div>
+          </div>
+
+          <form id="profile-form" style="max-width:480px;margin:0 auto;" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="profile-username">Username</label>
+              <input class="form-input" type="text" id="profile-username">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profile-email">Email</label>
+              <input class="form-input" type="email" id="profile-email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profile-bio">Bio</label>
+              <textarea class="form-input" id="profile-bio" placeholder="Tell us about yourself"></textarea>
+            </div>
+            <div style="display:flex;justify-content:center;">
+              <button type="submit" class="btn-primary" style="width:auto;padding:14px 36px;">Save Changes</button>
+            </div>
+            <p class="error-message" id="profile-message" role="alert"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========== HODs ========== -->
+      <section class="dashboard-section" id="section-hods">
+        <div class="panel">
+          <div class="filter-bar" style="justify-content:space-between;align-items:center;">
+            <h2 class="panel-title" style="margin:0;">Heads of Department</h2>
+            <button class="btn-secondary" id="add-hod-btn">+ Add HOD</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Username</th><th>Email</th><th>Department</th><th>Base Salary</th><th>Action</th></tr>
+            </thead>
+            <tbody id="hods-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========== STAFF ========== -->
+      <section class="dashboard-section" id="section-staff">
+        <div class="panel">
+          <div class="filter-bar" style="justify-content:space-between;align-items:center;">
+            <h2 class="panel-title" style="margin:0;">Staff</h2>
+            <button class="btn-secondary" id="add-staff-btn">+ Add Staff</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Username</th><th>Email</th><th>Department</th><th>Designation</th><th>Base Salary</th><th>Action</th></tr>
+            </thead>
+            <tbody id="staff-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========== STUDENTS ========== -->
+      <section class="dashboard-section" id="section-students">
+        <div class="panel">
+          <div class="filter-bar" style="justify-content:space-between;align-items:center;">
+            <h2 class="panel-title" style="margin:0;">Students</h2>
+            <button class="btn-secondary" id="add-student-btn">+ Add Student</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Username</th><th>Email</th><th>Department</th><th>Action</th></tr>
+            </thead>
+            <tbody id="students-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========== HOLIDAYS ========== -->
+      <section class="dashboard-section" id="section-holidays">
+        <div class="panel">
+          <div class="filter-bar" style="justify-content:space-between;align-items:center;">
+            <h2 class="panel-title" style="margin:0;">Holidays</h2>
+            <button class="btn-secondary" id="add-holiday-btn" type="button">+ Add Holiday</button>
+          </div>
+
+          <div class="filter-bar">
+            <button class="btn-secondary" id="hol-tab-list" type="button">Holiday List</button>
+            <button class="btn-secondary" id="hol-tab-audit" type="button">Holiday Audit</button>
+            <input class="form-input" type="number" id="holiday-year" placeholder="Year" min="2026" style="max-width:120px;">
+          </div>
+
+          <div id="hol-view-list">
+            <table class="data-table">
+              <thead>
+                <tr><th>Holiday</th><th>Type</th><th>From</th><th>To</th><th>Days</th><th>Notes</th><th>Action</th></tr>
+              </thead>
+              <tbody id="holidays-tbody"></tbody>
+            </table>
+          </div>
+
+          <div id="hol-view-audit" style="display:none;">
+            <table class="data-table">
+              <thead>
+                <tr><th>Time</th><th>Action</th><th>By</th><th>Holiday</th><th>Details</th></tr>
+              </thead>
+              <tbody id="hol-audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+            <!-- ========== SALARY ========== -->
+      <section class="dashboard-section" id="section-salary">
+        <div class="panel">
+          <h2 class="panel-title">Monthly Salary</h2>
+
+          <div class="filter-bar">
+            <input class="form-input" type="month" id="salary-month" style="max-width:190px;">
+            <button class="btn-secondary" id="salary-calc-btn" type="button">Calculate &amp; Save</button>
+            <button class="btn-primary" id="salary-finalize-btn" type="button" style="width:auto;padding:0 24px;">Finalize Month</button>
+          </div>
+
+          <div class="filter-bar">
+            <input class="form-input" type="number" id="salary-year" min="2000" max="2100" style="max-width:120px;" aria-label="Year">
+            <button class="btn-secondary" id="salary-yearly-btn" type="button">Download Yearly Report (Excel)</button>
+          </div>
+
+          <p class="attendance-status" id="salary-msg" role="status"></p>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Staff</th><th>Department</th><th>Base Salary</th><th>Working Days</th>
+                <th>Present</th><th>Leave</th><th>Attendance</th><th>Salary</th><th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="salary-tbody"></tbody>
+          </table>
+          <p class="attendance-status" id="salary-total"></p>
+        </div>
+      </section>
+      <!-- ========== AUDIT LOGS ========== -->
+      <section class="dashboard-section" id="section-audit">
+        <div class="panel">
+          <div class="filter-bar" style="justify-content:space-between;align-items:center;">
+            <h2 class="panel-title" style="margin:0;">Audit Logs</h2>
+            <button class="btn-secondary" id="clear-audit-btn">Clear All Logs</button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Time</th><th>Action</th><th>Details</th><th>Action</th></tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ============ ADD USER MODAL ============ -->
+  <div class="modal-overlay" id="add-modal">
+    <div class="modal-box">
+
+      <!-- Step 1: account details -->
+      <div id="add-step-details">
+        <h2 class="modal-title" id="add-modal-title">Add User</h2>
+        <form id="add-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="add-username">Username</label>
+            <input class="form-input" type="text" id="add-username" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-email">Email</label>
+            <input class="form-input" type="email" id="add-email" autocomplete="off">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-password">Password</label>
+            <input class="form-input" type="password" id="add-password" autocomplete="new-password">
+          </div>
+          <div class="form-group" id="group-department">
+            <label class="form-label" for="add-department">Department</label>
+            <input class="form-input" type="text" id="add-department" autocomplete="off">
+          </div>
+          <div class="form-group" id="group-designation">
+            <label class="form-label" for="add-designation">Designation</label>
+            <input class="form-input" type="text" id="add-designation" autocomplete="off">
+          </div>
+          <div class="form-group" id="group-salary">
+            <label class="form-label" for="add-salary">Base Salary</label>
+            <input class="form-input" type="number" id="add-salary" min="0" step="0.01">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="add-password">Password</label>
+            <input class="form-input" type="password" id="add-password" autocomplete="new-password">
+          </div>
+          <p class="error-message" id="add-error" role="alert"></p>
+          <div class="modal-actions">
+            <button type="button" class="btn-secondary" id="add-cancel-btn">Cancel</button>
+            <button type="submit" class="btn-primary" id="add-submit-btn">Next: Face Photos</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Step 2: face photos -->
+      <div id="add-step-face" style="display:none;">
+        <h2 class="modal-title">Register Face</h2>
+        <p class="auth-subtitle" style="margin-bottom:var(--space-4);">
+          Upload 3 clear photos: front, left and right.
+        </p>
+        <div class="form-group">
+          <label class="form-label" for="admin-face-front">Front</label>
+          <input class="form-input" type="file" id="admin-face-front" accept="image/*">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-face-left">Left</label>
+          <input class="form-input" type="file" id="admin-face-left" accept="image/*">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="admin-face-right">Right</label>
+          <input class="form-input" type="file" id="admin-face-right" accept="image/*">
+        </div>
+        <p class="error-message" id="face-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="face-skip-btn">Skip</button>
+          <button type="button" class="btn-primary" id="face-submit-btn">Upload &amp; Finish</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============ HOLIDAY ADD / EDIT MODAL ============ -->
+  <div class="modal-overlay" id="hol-modal">
+    <div class="modal-box">
+      <h2 class="modal-title" id="hol-modal-title">Add Holiday</h2>
+      <form id="hol-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="hol-name">Holiday name / reason</label>
+          <input class="form-input" type="text" id="hol-name" maxlength="150" placeholder="e.g. Dasara">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="hol-type">Type</label>
+          <select class="form-input" id="hol-type">
+            <option value="Festival">Festival</option>
+            <option value="Local">Local holiday</option>
+            <option value="Emergency">Emergency</option>
+            <option value="Government">Government</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="hol-start">Start date</label>
+          <input class="form-input" type="date" id="hol-start" style="color-scheme:dark;">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="hol-end">End date (same as start for one day)</label>
+          <input class="form-input" type="date" id="hol-end" style="color-scheme:dark;">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="hol-notes">Notes (optional)</label>
+          <textarea class="form-input" id="hol-notes" placeholder="Any details"></textarea>
+        </div>
+        <p class="error-message" id="hol-error" role="alert"></p>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" id="hol-cancel-btn">Cancel</button>
+          <button type="submit" class="btn-primary" id="hol-save-btn">Save Holiday</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ HOLIDAY CONFIRM MODAL ============ -->
+  <div class="modal-overlay" id="hol-confirm-modal">
+    <div class="modal-box">
+      <h2 class="modal-title" id="hol-confirm-title">Please confirm</h2>
+      <p id="hol-confirm-message" style="color:var(--text-muted);font-size:0.9rem;margin:0;"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="hol-confirm-cancel">Cancel</button>
+        <button type="button" class="btn-primary" id="hol-confirm-ok">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ DELETE CONFIRM MODAL ============ -->
+  <div class="modal-overlay" id="delete-modal">
+    <div class="modal-box">
+      <h2 class="modal-title">Confirm Delete</h2>
+      <p id="delete-message" style="color:var(--text-muted);font-size:0.9rem;margin:0;">
+        Are you sure?
+      </p>
+      <p class="error-message" id="delete-error" role="alert"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn-secondary" id="delete-cancel-btn">Cancel</button>
+        <button type="button" class="btn-primary" id="delete-confirm-btn" style="background:var(--danger);color:#fff;box-shadow:none;">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,676 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0E17">
+  <title>Face Recognition System</title>
+  <script src="js/theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/theme-light.css">
+  <link rel="icon" type="image/x-icon" href="./favicon/favicon_image.png">
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 100px;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .top-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: var(--space-4) var(--space-6);
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      background: rgba(10, 12, 18, 0.94);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .top-nav-links {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      flex-wrap: wrap;
+    }
+
+    .top-nav-links .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 9px 16px;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-nav-links .nav-btn:hover,
+    .top-nav-links .nav-btn:focus-visible {
+      color: var(--accent);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 100px 20px 70px;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.2rem, 5vw, 3.4rem);
+      line-height: 1.15;
+      margin-bottom: var(--space-5);
+      background: linear-gradient(135deg, #fff 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: #a0a0a8;
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      line-height: 1.7;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: var(--space-3);
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .hero-btn {
+      padding: 14px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.25s ease;
+      display: inline-block;
+      border: 1px solid transparent;
+    }
+
+    .hero-btn.primary {
+      background: var(--accent);
+      color: var(--ink);
+    }
+
+    .hero-btn.primary:hover {
+      background: #FFC233;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 179, 0, 0.35);
+    }
+
+    .section {
+      display: block !important;
+      visibility: visible !important;
+      opacity: 1 !important;
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 70px 20px;
+      height: auto !important;
+      max-height: none !important;
+      overflow: visible !important;
+      scroll-margin-top: 100px;
+    }
+
+    .section h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      margin-bottom: var(--space-6);
+      text-align: center;
+      color: var(--text-primary);
+    }
+
+    .about-text {
+      text-align: center;
+      color: #C5CAD6;
+      max-width: 950px;
+      margin: 0 auto;
+      font-size: clamp(1.05rem, 2vw, 1.3rem);
+      line-height: 1.85;
+      background: var(--ink-soft);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-7);
+      box-shadow: var(--glass-shadow);
+      transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+    }
+
+    .about-text:hover {
+      border-color: rgba(255, 177, 0, 0.4);
+      box-shadow: 0 0 60px rgba(255, 177, 0, 0.15), 0 20px 48px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transform: translateY(-4px);
+    }
+
+    .about-text strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .steps-grid {
+      display: grid !important;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    @media (min-width: 800px) {
+      .steps-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .step-card {
+      display: block !important;
+      text-align: center;
+      padding: var(--space-5);
+      color: var(--text-primary);
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    .step-number {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      margin: 0 auto var(--space-4);
+    }
+
+    .step-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: var(--space-2);
+      color: var(--text-primary);
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: #a0a0a8;
+      line-height: 1.6;
+    }
+
+    .feature-grid {
+      display: grid !important;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      visibility: visible !important;
+      opacity: 1 !important;
+    }
+
+    @media (min-width: 640px) {
+      .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .feature-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .feature-card {
+      display: block !important;
+      background: var(--ink-soft);
+      border: 1px solid var(--border-subtle);
+      padding: var(--space-5);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      color: var(--text-primary);
+      visibility: visible !important;
+      opacity: 1 !important;
+      height: auto !important;
+      overflow: visible !important;
+    }
+
+    .feature-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(255, 179, 0, 0.12);
+    }
+
+    .feature-card .icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: rgba(255, 179, 0, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: var(--space-4);
+    }
+
+    .feature-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      margin-bottom: var(--space-2);
+      color: var(--text-primary);
+    }
+
+    .feature-card p {
+      font-size: 0.9rem;
+      color: #a0a0a8;
+      line-height: 1.6;
+    }
+
+    .role-grid {
+      display: grid !important;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (min-width: 640px) {
+      .role-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1000px) {
+      .role-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .role-card {
+      background: var(--ink-soft);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: var(--space-6) var(--space-5);
+      text-align: center;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .role-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      background: radial-gradient(circle at 50% 0%, rgba(255,179,0,0.15), transparent 70%);
+    }
+
+    .role-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(255, 179, 0, 0.18);
+    }
+
+    .role-card:hover::before {
+      opacity: 1;
+    }
+
+    .role-icon-badge {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      margin: 0 auto var(--space-4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      position: relative;
+      z-index: 1;
+      background: linear-gradient(135deg, rgba(255,179,0,0.25), rgba(255,179,0,0.05));
+      border: 1px solid rgba(255,179,0,0.3);
+    }
+
+    .role-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      margin-bottom: var(--space-2);
+      position: relative;
+      z-index: 1;
+    }
+
+    .role-card p {
+      font-size: 0.85rem;
+      color: #a0a0a8;
+      position: relative;
+      z-index: 1;
+    }
+
+    .site-footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: var(--space-5);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 700px) {
+      .top-nav {
+        justify-content: center;
+      }
+
+      .top-nav-links {
+        justify-content: center;
+      }
+
+      .top-nav-links .nav-btn {
+        padding: 8px 10px;
+        font-size: 0.78rem;
+      }
+
+      .hero {
+        padding-top: 65px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scanner-bg" aria-hidden="true"></div>
+
+  <header class="top-nav">
+    <a class="brand" href="#home" style="text-decoration:none;">
+      <span class="brand-mark" aria-hidden="true">
+        <span class="corner corner-tl"></span>
+        <span class="corner corner-tr"></span>
+        <span class="corner corner-bl"></span>
+        <span class="corner corner-br"></span>
+        <span class="brand-dot"></span>
+      </span>
+      <span class="brand-name">FRS</span>
+    </a>
+
+    <nav class="top-nav-links" aria-label="Main navigation">
+      <a href="#home" class="nav-btn">Home</a>
+      <a href="#about" class="nav-btn">About</a>
+      <a href="#how-it-works" class="nav-btn">How It Works</a>
+      <a href="#features" class="nav-btn">Features</a>
+            <a href="#get-started" class="nav-btn">Get Started</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light mode" title="Switch to light mode">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <h1>Face Recognition Attendance &amp; Payroll System</h1>
+
+      <p>
+        A complete college management platform: attendance marked by facial
+        recognition, salary calculated automatically from attendance, and
+        dedicated dashboards for Admins, HODs, Staff, and Students.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#get-started" class="hero-btn primary">Get Started</a>
+        <a href="#how-it-works" class="hero-btn primary">See How It Works</a>
+        <a href="#features" class="hero-btn primary">Explore Features</a>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <h2>About the System</h2>
+
+      <p class="about-text">
+        This system replaces manual attendance registers and spreadsheet-based
+        payroll with a <strong>single, unified platform</strong>. Attendance
+        is verified through <strong>facial recognition</strong> rather than
+        manual sign-in, which then feeds directly into automatic, transparent
+        salary calculations for staff and HODs based on their actual
+        attendance ratio. Every role — Admin, HOD, Staff, and Student — gets
+        a dashboard built specifically for what they need to see and do, with
+        reports, payslips, and audit trails handled automatically behind the
+        scenes.
+      </p>
+    </section>
+
+    <section class="section" id="how-it-works">
+      <h2>How It Works</h2>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Register &amp; Set Up Your Face</h3>
+          <p>
+            Create your account and upload three quick face photos — front,
+            left, and right — used to verify your identity for attendance.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Mark Attendance by Camera</h3>
+          <p>
+            Open your dashboard, look at the camera, and your attendance is
+            verified and logged instantly — no manual sign-in sheets.
+          </p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Salary Calculates Automatically</h3>
+          <p>
+            Your base salary is multiplied by your attendance ratio every
+            month — transparent, fair, and visible on your dashboard in real
+            time.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2>Features</h2>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="icon" aria-hidden="true">📷</div>
+          <h3>Face Recognition Attendance</h3>
+          <p>
+            Attendance is marked by scanning your face through the camera —
+            no manual sign-in, no proxy attendance.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon" aria-hidden="true">💰</div>
+          <h3>Automatic Salary Calculation</h3>
+          <p>
+            Staff and HOD salaries are calculated live from base salary
+            multiplied by attendance ratio — transparent and fair.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon" aria-hidden="true">🧑‍💼</div>
+          <h3>Role-Based Dashboards</h3>
+          <p>
+            Admin, HOD, Staff, and Student each get a dashboard tailored to
+            their responsibilities and permissions.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon" aria-hidden="true">📊</div>
+          <h3>Reports &amp; Payslips</h3>
+          <p>
+            Download attendance and salary reports as PDF or Excel, including
+            individual payslips, in one click.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon" aria-hidden="true">🖼️</div>
+          <h3>Profile Management</h3>
+          <p>
+            Every user can update their bio and profile photo, keeping their
+            account personal and up to date.
+          </p>
+        </div>
+
+        <div class="feature-card">
+          <div class="icon" aria-hidden="true">🔒</div>
+          <h3>Secure, Audited Access</h3>
+          <p>
+            JWT-secured sessions, rate-limited login and attendance attempts,
+            and a full audit trail on sensitive actions.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="get-started">
+      <h2>Get Started — Choose Your Role</h2>
+
+      <div class="role-grid">
+        <a href="admin/login.html" class="role-card">
+          <div class="role-icon-badge">🛡️</div>
+          <h3>Admin</h3>
+          <p>Manage staff, students, HODs, salaries, and reports</p>
+        </a>
+
+        <a href="hod/login.html" class="role-card">
+          <div class="role-icon-badge">🏢</div>
+          <h3>HOD</h3>
+          <p>View department attendance, staff, and students</p>
+        </a>
+
+        <a href="staff/login.html" class="role-card">
+          <div class="role-icon-badge">👨‍🏫</div>
+          <h3>Staff</h3>
+          <p>Mark attendance and track your salary</p>
+        </a>
+
+        <a href="student/login.html" class="role-card">
+          <div class="role-icon-badge">🎓</div>
+          <h3>Student</h3>
+          <p>Mark attendance and view your record</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 LH Team. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const links = document.querySelectorAll(
+        '.top-nav a[href^="#"], .hero-buttons a[href^="#"]'
+      );
+
+      links.forEach(function (link) {
+        link.addEventListener("click", function (event) {
+          const targetId = link.getAttribute("href");
+
+          if (!targetId || targetId === "#") {
+            event.preventDefault();
+            window.scrollTo({
+              top: 0,
+              behavior: "smooth"
+            });
+            return;
+          }
+
+          const target = document.getElementById(targetId.slice(1));
+
+          if (target) {
+            event.preventDefault();
+
+            const nav = document.querySelector(".top-nav");
+            const navHeight = nav ? nav.offsetHeight : 0;
+            const targetPosition =
+              target.getBoundingClientRect().top +
+              window.scrollY -
+              navHeight -
+              12;
+
+            window.scrollTo({
+              top: Math.max(0, targetPosition),
+              behavior: "smooth"
+            });
+
+            history.replaceState(null, "", targetId);
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

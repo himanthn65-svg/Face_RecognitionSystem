@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0E17">
+  <title>Admin Login | Face Recognition System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/theme-light.css">
+  <link rel="icon" type="image/x-icon" href="../favicon/favicon_image.png">
+</head>
+
+<body>
+  <div class="scanner-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="nav-btn" href="../index.html">&larr; Back to Home</a>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-card auth-frame">
+      <span class="corner corner-tl" aria-hidden="true"></span>
+      <span class="corner corner-tr" aria-hidden="true"></span>
+      <span class="corner corner-bl" aria-hidden="true"></span>
+      <span class="corner corner-br" aria-hidden="true"></span>
+
+      <h1 class="auth-heading">Admin Login</h1>
+      <p class="auth-subtitle">Sign in to manage staff, students, HODs and reports.</p>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="username">Username</label>
+          <input class="form-input" type="text" id="username" name="username"
+                 placeholder="Enter your username" autocomplete="username" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="password">Password</label>
+          <input class="form-input" type="password" id="password" name="password"
+                 placeholder="Enter your password" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="btn-primary" id="login-btn">Login</button>
+        <p class="error-message" id="error-message" role="alert"></p>
+      </form>
+
+      <p class="form-footer">
+        Admin accounts are created by the system owner only.
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Face Recognition Staff &amp; Student Management System</p>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script>
+
+    document.getElementById("login-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+      const errorEl = document.getElementById("error-message");
+      const btn = document.getElementById("login-btn");
+
+      const username = document.getElementById("username").value.trim();
+      const password = document.getElementById("password").value;
+
+      if (!username || !password) {
+        errorEl.textContent = "Please enter both username and password.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      await loginUser("admin", "dashboard.html");
+      btn.disabled = false;
+      btn.textContent = "Login";
+    });
+  </script>
+</body>
+</html>

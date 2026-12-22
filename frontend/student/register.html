@@ -1,0 +1,633 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0A0E17">
+
+    <title>Student Register | Face Recognition System</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../js/theme.js"></script>
+    <link rel="stylesheet" href="../css/theme-light.css">
+    <link rel="icon" type="image/x-icon" href="../favicon/favicon_image.png">
+
+    <style>
+        .google-register-section {
+            margin-top: 22px;
+        }
+
+        .google-divider {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin: 20px 0;
+            color: #929bb0;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .google-divider::before,
+        .google-divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: rgba(156, 163, 175, 0.3);
+        }
+
+        #google-register-button {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        #google-register-button:hover {
+            transform: translateY(-3px);
+            filter: drop-shadow(0 6px 12px rgba(255, 176, 0, 0.25));
+        }
+
+        #google-register-button {
+            transition: transform 0.25s ease, filter 0.25s ease;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="scanner-bg" aria-hidden="true"></div>
+
+<header class="site-header">
+    <a class="nav-btn" href="login.html">&larr; Back to Login</a>
+</header>
+
+<main class="auth-shell">
+
+<section class="auth-card auth-frame" style="max-width:440px;">
+
+    <span class="corner corner-tl" aria-hidden="true"></span>
+    <span class="corner corner-tr" aria-hidden="true"></span>
+    <span class="corner corner-bl" aria-hidden="true"></span>
+    <span class="corner corner-br" aria-hidden="true"></span>
+
+
+    <!-- =====================================
+         STEP 1: NORMAL STUDENT REGISTRATION
+    ====================================== -->
+
+    <div id="step-details">
+
+        <h1 class="auth-heading">Student Registration</h1>
+
+        <p class="auth-subtitle">
+            Step 1 of 2: create your account.
+        </p>
+
+        <form id="register-form" novalidate>
+
+            <div class="form-group">
+                <label class="form-label" for="username">Username</label>
+
+                <input
+                    class="form-input"
+                    type="text"
+                    id="username"
+                    placeholder="Choose a username"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="email">Email</label>
+
+                <input
+                    class="form-input"
+                    type="email"
+                    id="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="department">Department</label>
+
+                <input
+                    class="form-input"
+                    type="text"
+                    id="department"
+                    placeholder="Select department"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="password">Password</label>
+
+                <input
+                    class="form-input"
+                    type="password"
+                    id="password"
+                    placeholder="Create a password"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="confirm-password">
+                    Confirm Password
+                </label>
+
+                <input
+                    class="form-input"
+                    type="password"
+                    id="confirm-password"
+                    placeholder="Re-enter your password"
+                    autocomplete="new-password"
+                    required
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="btn-primary"
+                id="register-btn"
+            >
+                Next: Face Photos
+            </button>
+
+            <p class="error-message" id="register-error" role="alert"></p>
+
+        </form>
+
+
+        <!-- GOOGLE REGISTRATION -->
+
+        <div class="google-register-section">
+
+            <div class="google-divider">
+                <span>OR</span>
+            </div>
+
+            <div id="google-register-button"></div>
+
+            <p
+                class="error-message"
+                id="google-error"
+                role="alert"
+            ></p>
+
+        </div>
+
+
+        <p class="form-footer">
+            Already have an account?
+            <a href="login.html">Login</a>
+        </p>
+
+    </div>
+
+
+    <!-- =====================================
+         GOOGLE REGISTRATION DETAILS
+    ====================================== -->
+
+    <div id="google-details" style="display:none;">
+
+        <h1 class="auth-heading">Complete Registration</h1>
+
+        <p class="auth-subtitle">
+            Verify your details and complete your student account.
+        </p>
+
+        <form id="google-register-form" novalidate>
+
+            <div class="form-group">
+                <label class="form-label" for="google-username">
+                    Username
+                </label>
+
+                <input
+                    class="form-input"
+                    type="text"
+                    id="google-username"
+                    minlength="3"
+                    maxlength="50"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="google-email">
+                    Google Email
+                </label>
+
+                <input
+                    class="form-input"
+                    type="email"
+                    id="google-email"
+                    readonly
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="google-department">
+                    Department
+                </label>
+
+                <input
+                    class="form-input"
+                    type="text"
+                    id="google-department"
+                    required
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="btn-primary"
+                id="google-register-btn"
+            >
+                Create Account
+            </button>
+
+            <p
+                class="error-message"
+                id="google-details-error"
+                role="alert"
+            ></p>
+
+        </form>
+
+    </div>
+
+
+    <!-- =====================================
+         STEP 2: FACE REGISTRATION
+    ====================================== -->
+
+    <div id="step-face" style="display:none;">
+
+        <h1 class="auth-heading">Register Your Face</h1>
+
+        <p class="auth-subtitle">
+            Step 2 of 2: upload 3 clear photos with good lighting,
+            no mask or sunglasses.
+        </p>
+
+        <form id="face-form" novalidate>
+
+            <div class="form-group">
+                <label class="form-label" for="face-front">
+                    Front view
+                </label>
+
+                <input
+                    class="form-input"
+                    type="file"
+                    id="face-front"
+                    accept="image/jpeg,image/png"
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="face-left">
+                    Left side view
+                </label>
+
+                <input
+                    class="form-input"
+                    type="file"
+                    id="face-left"
+                    accept="image/jpeg,image/png"
+                >
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="face-right">
+                    Right side view
+                </label>
+
+                <input
+                    class="form-input"
+                    type="file"
+                    id="face-right"
+                    accept="image/jpeg,image/png"
+                >
+            </div>
+
+            <button
+                type="submit"
+                class="btn-primary"
+                id="face-btn"
+            >
+                Upload &amp; Finish
+            </button>
+
+            <p class="error-message" id="error-message" role="alert"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <p>Face Recognition Staff &amp; Student Management System</p>
+</footer>
+
+
+<script src="../js/api.js"></script>
+<script src="../js/auth.js"></script>
+
+
+<script>
+
+    // =====================================
+    // INITIALIZATION
+    // =====================================
+
+    const REGISTER_ENDPOINT = "/auth/register/student";
+
+    const stepDetails = document.getElementById("step-details");
+    const googleDetails = document.getElementById("google-details");
+    const stepFace = document.getElementById("step-face");
+
+    let googleCredential = null;
+
+    makeEnumSelect("department", "DepartmentEnum", "Select department");
+    makeEnumSelect("google-department", "DepartmentEnum", "Select department");
+
+
+    function showFaceStep(userId) {
+        sessionStorage.setItem("frs_pending_user_id", userId);
+
+        stepDetails.style.display = "none";
+        googleDetails.style.display = "none";
+        stepFace.style.display = "block";
+    }
+
+
+    // =====================================
+    // NORMAL STUDENT REGISTRATION
+    // =====================================
+
+    document.getElementById("register-form").addEventListener(
+        "submit",
+        async function (e) {
+
+            e.preventDefault();
+
+            const errorEl = document.getElementById("register-error");
+            const btn = document.getElementById("register-btn");
+
+            errorEl.textContent = "";
+
+            const username = document.getElementById("username").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const password = document.getElementById("password").value;
+            const confirmPassword = document.getElementById("confirm-password").value;
+            const department = document.getElementById("department").value;
+
+            if (password.length < 8) {
+                errorEl.textContent = "Password must be at least 8 characters.";
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                errorEl.textContent = "Passwords do not match.";
+                return;
+            }
+
+            if (!username || !email || !password || !department) {
+                errorEl.textContent = "Please fill in all fields.";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Creating account...";
+
+            try {
+
+                const res = await apiRequest(REGISTER_ENDPOINT, {
+                    method: "POST",
+                    auth: false,
+                    body: {
+                        username,
+                        email,
+                        password,
+                        confirm_password: confirmPassword,
+                        department
+                    }
+                });
+
+                const userId = res.user_id || res.id ||
+                    (res.user && (res.user.id || res.user.user_id));
+
+                if (!userId) {
+                    throw new Error(
+                        "Account created, but no user ID was returned."
+                    );
+                }
+
+                showFaceStep(userId);
+
+            } catch (err) {
+
+                errorEl.textContent = err.message;
+
+            } finally {
+
+                btn.disabled = false;
+                btn.textContent = "Next: Face Photos";
+
+            }
+        }
+    );
+
+
+    // =====================================
+    // GOOGLE IDENTITY INITIALIZATION
+    // =====================================
+
+    function initStudentGoogleRegistration() {
+
+        if (!window.google || !google.accounts || !google.accounts.id) {
+            console.error("Google Identity Services failed to load.");
+            return;
+        }
+
+        google.accounts.id.initialize({
+
+            client_id: "919294764040-cevvdaucd59ahdbq6de2n3epki9v5le8.apps.googleusercontent.com",
+
+            callback: async function (response) {
+
+                const errorEl = document.getElementById("google-error");
+                errorEl.textContent = "";
+
+                try {
+
+                    googleCredential = response.credential;
+
+                    // Verify Google identity and obtain suggested username
+                    const profile = await apiRequest("/auth/google/profile", {
+                        method: "POST",
+                        auth: false,
+                        body: {
+                            credential: googleCredential
+                        }
+                    });
+
+                    document.getElementById("google-username").value =
+                        profile.suggested_username || "";
+
+                    document.getElementById("google-email").value =
+                        profile.email || "";
+
+                    stepDetails.style.display = "none";
+                    googleDetails.style.display = "block";
+
+                } catch (err) {
+
+                    googleCredential = null;
+                    errorEl.textContent = err.message;
+
+                }
+            }
+        });
+
+
+        google.accounts.id.renderButton(
+            document.getElementById("google-register-button"),
+            {
+                theme: "outline",
+                size: "large",
+                shape: "rectangular",
+                text: "continue_with",
+                logo_alignment: "left",
+                width: 320
+            }
+        );
+    }
+
+
+    // =====================================
+    // GOOGLE STUDENT REGISTRATION
+    // =====================================
+
+    document.getElementById("google-register-form").addEventListener(
+        "submit",
+        async function (e) {
+
+            e.preventDefault();
+
+            const errorEl = document.getElementById("google-details-error");
+            const btn = document.getElementById("google-register-btn");
+
+            errorEl.textContent = "";
+
+            const username = document.getElementById("google-username").value.trim();
+            const department = document.getElementById("google-department").value;
+
+            if (!googleCredential) {
+                errorEl.textContent = "Please authenticate with Google first.";
+                return;
+            }
+
+            if (!username || username.length < 3) {
+                errorEl.textContent = "Username must contain at least 3 characters.";
+                return;
+            }
+
+            if (!department) {
+                errorEl.textContent = "Please select your department.";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.textContent = "Creating account...";
+
+            try {
+
+                const res = await apiRequest("/auth/google/register/student", {
+                    method: "POST",
+                    auth: false,
+                    body: {
+                        credential: googleCredential,
+                        username,
+                        department
+                    }
+                });
+
+                if (!res.user_id) {
+                    throw new Error("Registration succeeded but user ID was not returned.");
+                }
+
+                googleCredential = null;
+
+                showFaceStep(res.user_id);
+
+            } catch (err) {
+
+                errorEl.textContent = err.message;
+
+            } finally {
+
+                btn.disabled = false;
+                btn.textContent = "Create Account";
+
+            }
+        }
+    );
+
+
+    // =====================================
+    // FACE REGISTRATION
+    // =====================================
+
+    document.getElementById("face-form").addEventListener(
+        "submit",
+        async function (e) {
+
+            e.preventDefault();
+
+            const btn = document.getElementById("face-btn");
+
+            btn.disabled = true;
+            btn.textContent = "Uploading...";
+
+            try {
+                await registerFace("login.html");
+            } finally {
+                btn.disabled = false;
+                btn.textContent = "Upload & Finish";
+            }
+
+        }
+    );
+
+</script>
+
+
+<!-- GOOGLE IDENTITY SERVICES -->
+
+<script
+    src="https://accounts.google.com/gsi/client"
+    async
+    defer
+    onload="initStudentGoogleRegistration()"
+></script>
+
+</body>
+</html>

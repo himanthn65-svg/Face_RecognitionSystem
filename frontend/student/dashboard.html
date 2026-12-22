@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0E17">
+  <title>Student Dashboard | Face Recognition System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/theme-light.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="icon" type="image/x-icon" href="../favicon/favicon_image.png">
+</head>
+
+<body>
+  <div class="scanner-bg" aria-hidden="true"></div>
+
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="dashboard-shell">
+
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <span class="corner corner-tl"></span>
+          <span class="corner corner-tr"></span>
+          <span class="corner corner-bl"></span>
+          <span class="corner corner-br"></span>
+          <span class="brand-dot"></span>
+        </span>
+        <span class="brand-name">FRS Student</span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="sidebar-link active" data-section="profile">Profile</button>
+        <button class="sidebar-link" data-section="attendance">Attendance</button>
+        <button class="sidebar-link" data-section="reports">Reports</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="sidebar-link" onclick="logout()">Logout</button>
+      </div>
+    </aside>
+
+    <!-- ============ MAIN ============ -->
+    <main class="main-content">
+
+      <div class="topbar">
+        <button class="menu-toggle" id="menu-toggle" aria-label="Open menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <h1 class="topbar-title" id="topbar-title">Profile</h1>
+        <span></span>
+      </div>
+
+      <!-- ========== PROFILE ========== -->
+      <section class="dashboard-section active" id="section-profile">
+        <div class="panel" style="text-align:center;">
+          <h2 class="panel-title">My Profile</h2>
+
+          <div style="width:160px;height:160px;margin:0 auto var(--space-4);border-radius:50%;overflow:hidden;border:3px solid var(--accent);box-shadow:0 0 28px rgba(255,177,0,0.3);background:var(--ink);display:flex;align-items:center;justify-content:center;">
+            <img id="profile-photo" alt="Profile photo" style="display:none;width:100%;height:100%;object-fit:cover;">
+            <span id="profile-initial" style="font-family:var(--font-display);font-size:3.5rem;font-weight:700;color:var(--accent);">S</span>
+          </div>
+
+          <div class="camera-actions">
+            <button class="btn-secondary" id="change-photo-btn" type="button">Add Photo</button>
+            <button class="btn-secondary" id="remove-photo-btn" type="button">Remove Photo</button>
+          </div>
+          <input type="file" id="photo-input" accept="image/*" style="display:none;">
+
+          <div class="stat-grid" style="max-width:360px;margin:0 auto var(--space-5);grid-template-columns:1fr;">
+            <div class="stat-card">
+              <p class="stat-label">Department</p>
+              <p class="stat-value accent" id="profile-department" style="font-size:1.3rem;">-</p>
+            </div>
+          </div>
+
+          <form id="profile-form" style="max-width:480px;margin:0 auto;" novalidate>
+            <div class="form-group">
+              <label class="form-label" for="profile-username">Username</label>
+              <input class="form-input" type="text" id="profile-username">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profile-email">Email</label>
+              <input class="form-input" type="email" id="profile-email">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="profile-bio">Bio</label>
+              <textarea class="form-input" id="profile-bio" placeholder="Tell us about yourself"></textarea>
+            </div>
+            <div style="display:flex;justify-content:center;">
+              <button type="submit" class="btn-primary" style="width:auto;padding:14px 36px;">Save Changes</button>
+            </div>
+            <p class="error-message" id="profile-message" role="alert"></p>
+          </form>
+        </div>
+      </section>
+
+      <!-- ========== ATTENDANCE ========== -->
+      <section class="dashboard-section" id="section-attendance">
+        <div class="panel" style="text-align:center;">
+          <h2 class="panel-title">Mark Attendance</h2>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin:0 0 var(--space-5);">
+            Start the camera, look straight at it and click Mark Attendance.
+          </p>
+
+          <div class="camera-box">
+            <video id="camera-video" autoplay playsinline></video>
+            <canvas id="camera-canvas"></canvas>
+          </div>
+
+          <div class="camera-actions">
+            <button class="btn-secondary" id="start-camera-btn" type="button">Start Camera</button>
+            <button class="btn-primary" id="live-mark-btn" type="button">Mark Attendance</button>
+            <button id="mark-attendance-btn" type="button" disabled style="display:none"></button>
+            <button class="btn-secondary" id="stop-camera-btn" type="button">Stop Camera</button>
+          </div>
+
+          <p class="attendance-status" id="attendance-status" role="status"></p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">My Attendance History</h2>
+          <div class="month-picker">
+            <label class="form-label" for="attendance-month" style="margin:0;">Month</label>
+            <input class="form-input" type="month" id="attendance-month">
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr><th>Date</th><th>Time</th><th>Status</th></tr>
+            </thead>
+            <tbody id="attendance-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ========== REPORTS ========== -->
+      <section class="dashboard-section" id="section-reports">
+        <div class="panel">
+          <h2 class="panel-title">Reports</h2>
+          <p style="color:var(--text-muted);font-size:0.9rem;margin:0 0 var(--space-4);">
+            Choose a month and download your attendance report as a PDF.
+          </p>
+
+          <div class="filter-bar">
+            <input class="form-input" type="month" id="report-month">
+          </div>
+
+          <div class="filter-bar">
+            <button class="btn-secondary" id="report-pdf-btn" type="button">Export PDF</button>
+          </div>
+
+          <p class="error-message" id="report-message" role="alert"></p>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+  <script src="../js/student.js"></script>
+  <script src="../js/live_attendance.js"></script>
+  <script src="../js/attendance-warning.js"></script>
+  
+</html>

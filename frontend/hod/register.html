@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0A0E17">
+  <title>HOD Register | Face Recognition System</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/theme.js"></script>
+  <link rel="stylesheet" href="../css/theme-light.css">
+  <link rel="icon" type="image/x-icon" href="../favicon/favicon_image.png">
+</head>
+
+<body>
+  <div class="scanner-bg" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="nav-btn" href="login.html">&larr; Back to Login</a>
+  </header>
+
+  <main class="auth-shell">
+    <section class="auth-card auth-frame" style="max-width:440px;">
+
+      <span class="corner corner-tl" aria-hidden="true"></span>
+      <span class="corner corner-tr" aria-hidden="true"></span>
+      <span class="corner corner-bl" aria-hidden="true"></span>
+      <span class="corner corner-br" aria-hidden="true"></span>
+
+      <!-- STEP 1: ACCOUNT DETAILS -->
+      <div id="step-details">
+
+        <h1 class="auth-heading">HOD Registration</h1>
+        <p class="auth-subtitle">Step 1 of 2: create your account.</p>
+
+        <!-- NORMAL HOD REGISTRATION -->
+        <div id="normal-register-section">
+
+          <form id="register-form" novalidate>
+
+            <div class="form-group">
+              <label class="form-label" for="username">Username</label>
+              <input class="form-input" type="text" id="username"
+                     placeholder="Choose a username" autocomplete="username" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-input" type="email" id="email"
+                     placeholder="you@example.com" autocomplete="email" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="department">Department</label>
+              <input class="form-input" type="text" id="department"
+                     placeholder="e.g. Computer Science" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="base-salary">Base Salary (monthly)</label>
+              <input class="form-input" type="number" id="base-salary"
+                     placeholder="e.g. 60000" min="1000" max="100000"
+                     step="0.01" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="password">Password</label>
+              <input class="form-input" type="password" id="password"
+                     placeholder="Create a password" autocomplete="new-password" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="confirm-password">Confirm Password</label>
+              <input class="form-input" type="password" id="confirm-password"
+                     placeholder="Re-enter your password" autocomplete="new-password" required>
+            </div>
+
+            <button type="submit" class="btn-primary" id="register-btn">
+              Next: Face Photos
+            </button>
+
+            <p class="error-message" id="register-error" role="alert"></p>
+
+          </form>
+
+          <!-- GOOGLE DIVIDER -->
+          <div style="display:flex;align-items:center;gap:12px;margin:22px 0;">
+            <span style="height:1px;background:rgba(150,150,150,.35);flex:1;"></span>
+            <span style="font-size:12px;color:var(--text-muted,#999);">OR</span>
+            <span style="height:1px;background:rgba(150,150,150,.35);flex:1;"></span>
+          </div>
+
+          <!-- GOOGLE BUTTON -->
+          <div id="google-register-button"
+               style="display:flex;justify-content:center;">
+          </div>
+
+        </div>
+
+        <!-- GOOGLE REGISTRATION DETAILS -->
+        <div id="google-details" style="display:none;">
+
+          <p class="auth-subtitle">
+            Complete your HOD details to create your account.
+          </p>
+
+          <form id="google-register-form" novalidate>
+
+            <div class="form-group">
+              <label class="form-label" for="google-username">Username</label>
+              <input class="form-input" type="text" id="google-username"
+                     placeholder="Choose a username" minlength="3"
+                     maxlength="50" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="google-email">Google Email</label>
+              <input class="form-input" type="email" id="google-email" readonly>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="google-department">Department</label>
+              <input class="form-input" type="text" id="google-department"
+                     placeholder="e.g. Computer Science" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="google-base-salary">Base Salary (monthly)</label>
+              <input class="form-input" type="number" id="google-base-salary"
+                     placeholder="e.g. 60000" min="1000" max="100000"
+                     step="0.01" required>
+            </div>
+
+            <button type="submit" class="btn-primary" id="google-register-btn">
+              Create HOD Account
+            </button>
+
+            <button type="button" id="google-back-btn"
+                    class="btn-primary"
+                    style="margin-top:12px;background:transparent;">
+              Back
+            </button>
+
+            <p class="error-message" id="google-register-error" role="alert"></p>
+
+          </form>
+
+        </div>
+
+        <p class="form-footer">
+          Already have an account? <a href="login.html">Login</a>
+        </p>
+
+      </div>
+
+      <!-- STEP 2: FACE PHOTOS -->
+      <div id="step-face" style="display:none;">
+
+        <h1 class="auth-heading">Register Your Face</h1>
+
+        <p class="auth-subtitle">
+          Step 2 of 2: upload 3 clear photos with good lighting,
+          no mask or sunglasses.
+        </p>
+
+        <form id="face-form" novalidate>
+
+          <div class="form-group">
+            <label class="form-label" for="face-front">Front view</label>
+            <input class="form-input" type="file" id="face-front" accept="image/*">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="face-left">Left side view</label>
+            <input class="form-input" type="file" id="face-left" accept="image/*">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="face-right">Right side view</label>
+            <input class="form-input" type="file" id="face-right" accept="image/*">
+          </div>
+
+          <button type="submit" class="btn-primary" id="face-btn">
+            Upload &amp; Finish
+          </button>
+
+          <p class="error-message" id="error-message" role="alert"></p>
+
+        </form>
+
+      </div>
+
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Face Recognition Staff &amp; Student Management System</p>
+  </footer>
+
+  <script src="../js/api.js"></script>
+  <script src="../js/auth.js"></script>
+
+  <script>
+    const REGISTER_ENDPOINT = "/auth/register/hod";
+
+    const stepDetails = document.getElementById("step-details");
+    const stepFace = document.getElementById("step-face");
+
+    let googleCredential = null;
+
+    // MOVE TO FACE REGISTRATION.
+    function showFaceStep(userId) {
+      if (!userId) {
+        throw new Error("Account created, but no user ID was returned.");
+      }
+
+      sessionStorage.setItem("frs_pending_user_id", userId);
+
+      stepDetails.style.display = "none";
+      stepFace.style.display = "block";
+    }
+
+    // NORMAL HOD REGISTRATION.
+    document.getElementById("register-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const errorEl = document.getElementById("register-error");
+      const btn = document.getElementById("register-btn");
+
+      errorEl.textContent = "";
+
+      const username = document.getElementById("username").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirm-password").value;
+      const department = document.getElementById("department").value.trim();
+      const baseSalary = parseFloat(document.getElementById("base-salary").value);
+
+      if (!username || !email || !department || !password || !confirmPassword) {
+        errorEl.textContent = "Please fill in all fields.";
+        return;
+      }
+
+      if (password.length < 7) {
+        errorEl.textContent = "Password must be at least 7 characters.";
+        return;
+      }
+
+      if (password !== confirmPassword) {
+        errorEl.textContent = "Passwords do not match.";
+        return;
+      }
+
+      if (isNaN(baseSalary) || baseSalary < 1000 || baseSalary > 100000) {
+        errorEl.textContent = "Please enter a valid base salary.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
+
+      try {
+        const res = await apiRequest(REGISTER_ENDPOINT, {
+          method: "POST",
+          auth: false,
+          body: {
+            username,
+            email,
+            password,
+            confirm_password: confirmPassword,
+            department,
+            base_salary: baseSalary
+          }
+        });
+
+        const userId = res.user_id || res.id ||
+          (res.user && (res.user.id || res.user.user_id));
+
+        showFaceStep(userId);
+
+      } catch (err) {
+        errorEl.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Next: Face Photos";
+      }
+    });
+
+    // GOOGLE REGISTRATION INITIALIZATION.
+    function initHODGoogleRegistration() {
+      const buttonElement = document.getElementById("google-register-button");
+
+      if (!window.google || !google.accounts || !google.accounts.id) {
+        document.getElementById("register-error").textContent =
+          "Google Sign-In could not load. Please refresh the page.";
+        return;
+      }
+
+      google.accounts.id.initialize({
+        client_id: "919294764040-cevvdaucd59ahdbq6de2n3epki9v5le8.apps.googleusercontent.com",
+
+        callback: async function (response) {
+          const errorEl = document.getElementById("register-error");
+          errorEl.textContent = "";
+
+          googleCredential = response.credential;
+
+          try {
+            const profile = await apiRequest("/auth/google/profile", {
+              method: "POST",
+              auth: false,
+              body: {
+                credential: googleCredential
+              }
+            });
+
+            document.getElementById("google-email").value =
+              profile.email || "";
+
+            document.getElementById("google-username").value =
+              profile.suggested_username || "";
+
+            document.getElementById("normal-register-section").style.display = "none";
+            document.getElementById("google-details").style.display = "block";
+
+          } catch (err) {
+            googleCredential = null;
+            errorEl.textContent = err.message;
+          }
+        }
+      });
+
+      // SAME GOOGLE BUTTON CONFIGURATION AS STAFF REGISTER.
+      google.accounts.id.renderButton(buttonElement, {
+        theme: "outline",
+        size: "large",
+        shape: "rectangular",
+        text: "continue_with",
+        logo_alignment: "left",
+        width: 320
+      });
+    }
+
+    // GOOGLE HOD REGISTRATION SUBMISSION.
+    document.getElementById("google-register-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const errorEl = document.getElementById("google-register-error");
+      const btn = document.getElementById("google-register-btn");
+
+      errorEl.textContent = "";
+
+      if (!googleCredential) {
+        errorEl.textContent = "Google authentication is missing. Please try again.";
+        return;
+      }
+
+      const username = document.getElementById("google-username").value.trim();
+      const department = document.getElementById("google-department").value.trim();
+      const baseSalary = parseFloat(document.getElementById("google-base-salary").value);
+
+      if (!username || username.length < 3) {
+        errorEl.textContent = "Username must contain at least 3 characters.";
+        return;
+      }
+
+      if (!department) {
+        errorEl.textContent = "Please enter your department.";
+        return;
+      }
+
+      if (isNaN(baseSalary) || baseSalary < 1000 || baseSalary > 100000) {
+        errorEl.textContent = "Please enter a valid base salary.";
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "Creating account...";
+
+      try {
+        const res = await apiRequest("/auth/google/register/hod", {
+          method: "POST",
+          auth: false,
+          body: {
+            credential: googleCredential,
+            username,
+            department,
+            base_salary: baseSalary
+          }
+        });
+
+        const userId = res.user_id || res.id ||
+          (res.user && (res.user.id || res.user.user_id));
+
+        googleCredential = null;
+
+        showFaceStep(userId);
+
+      } catch (err) {
+        errorEl.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Create HOD Account";
+      }
+    });
+
+    // BACK TO NORMAL REGISTRATION.
+    document.getElementById("google-back-btn").addEventListener("click", function () {
+      document.getElementById("google-details").style.display = "none";
+      document.getElementById("normal-register-section").style.display = "block";
+
+      googleCredential = null;
+
+      document.getElementById("google-register-form").reset();
+      document.getElementById("google-register-error").textContent = "";
+    });
+
+    // FACE REGISTRATION.
+    document.getElementById("face-form").addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const btn = document.getElementById("face-btn");
+
+      btn.disabled = true;
+      btn.textContent = "Uploading...";
+
+      try {
+        await registerFace("login.html");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Upload & Finish";
+      }
+    });
+  </script>
+
+  <!-- GOOGLE IDENTITY SERVICES -->
+  <script
+    src="https://accounts.google.com/gsi/client"
+    async
+    defer
+    onload="initHODGoogleRegistration()">
+  </script>
+
+</body>
+</html>
