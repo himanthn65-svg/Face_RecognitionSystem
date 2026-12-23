@@ -335,15 +335,22 @@
         }
       });
 
-      // SAME GOOGLE BUTTON CONFIGURATION AS STAFF REGISTER.
-      google.accounts.id.renderButton(buttonElement, {
-        theme: "outline",
-        size: "large",
-        shape: "rectangular",
-        text: "continue_with",
-        logo_alignment: "left",
-        width: 320
-      });
+     const screenWidth = window.innerWidth;
+
+const buttonWidth =
+  screenWidth <= 360 ? 220 :
+  screenWidth <= 480 ? 260 :
+  screenWidth <= 768 ? 280 :
+  320;
+
+google.accounts.id.renderButton(buttonElement, {
+  theme: "outline",
+  size: "large",
+  shape: "rectangular",
+  text: "continue_with",
+  logo_alignment: "left",
+  width: Math.min(buttonWidth, buttonElement.parentElement.clientWidth)
+});
     }
 
     // GOOGLE HOD REGISTRATION SUBMISSION.

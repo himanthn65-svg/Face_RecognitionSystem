@@ -164,14 +164,22 @@ function initGoogleSignIn(expectedRole, redirectPath, buttonId) {
         }
     });
 
-    google.accounts.id.renderButton(
-        document.getElementById(buttonId),
-        {
-            theme: "outline",
-            size: "large",
-            shape: "rectangular",
-            text: "continue_with",
-            width: 300
-        }
-    );
+   const buttonElement = document.getElementById(buttonId);
+
+const screenWidth = window.innerWidth;
+
+const buttonWidth =
+    screenWidth <= 320 ? 200 :
+    screenWidth <= 360 ? 220 :
+    screenWidth <= 480 ? 250 :
+    screenWidth <= 768 ? 280 :
+    320;
+
+google.accounts.id.renderButton(buttonElement, {
+    theme: "outline",
+    size: "large",
+    shape: "rectangular",
+    text: "continue_with",
+    width: Math.min(buttonWidth, buttonElement.clientWidth)
+});
 }
