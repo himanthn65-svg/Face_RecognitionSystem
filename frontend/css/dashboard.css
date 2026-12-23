@@ -1,11 +1,11 @@
-.dashboard-shell { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+.dashboard-shell { display: flex; min-height: 100vh; position: relative; }
 
 .sidebar {
   width: 250px; flex-shrink: 0; background: var(--ink-soft);
   backdrop-filter: blur(var(--glass-blur)) saturate(160%); -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(160%);
   border-right: 1px solid var(--glass-border); padding: var(--space-5) var(--space-4);
   display: flex; flex-direction: column; position: fixed; top: 0; bottom: 0; left: 0;
-  transform: translateX(-100%); transition: transform var(--duration-base) var(--ease); z-index: 20;
+  transform: translateX(-100%); transition: transform var(--duration-base) var(--ease); z-index: 20; overflow-y: auto;
 }
 .sidebar.open { transform: translateX(0); }
 @media (min-width: 900px) { .sidebar { position: sticky; transform: none; } }
