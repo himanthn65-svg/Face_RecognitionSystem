@@ -1,4 +1,4 @@
-const API_BASE_URL = "http://127.0.0.1:8000";
+const API_BASE_URL = "https://frs-backend-efk9.onrender.com";
 
 function getToken() {
   return localStorage.getItem("frs_token");
